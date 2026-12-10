@@ -42,7 +42,7 @@ jobs:
           path: ~/.npm
       - uses: actions/setup-node@v6
         with:
-          node-version: 22.23.5
+          node-version: 22.24.0
       - run: npm ci
       - run: npm test
       - run: echo "npm cache $CACHE_SOURCE (generation $CACHE_GENERATION)"
