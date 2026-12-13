@@ -1,0 +1,4 @@
+harbor>=0.25.0,<0.26
+# PLACEHOLDER_SHA: replace with the luxor-harbor commit this example was verified against.
+luxor-harbor @ git+https://github.com/LuxorLabs/luxor-harbor@PLACEHOLDER_SHA
+tenki[async]>=1.5.3
