@@ -95,5 +95,5 @@ Other benchmarks that publish `sweb.eval.x86_64.*`-style images (Multilingual, S
 
 ## Related
 
-- [Harbor](../../examples/harbor-tenki/): Terminal-Bench and other agent evals, one sandbox per trial
+- [Harbor](../../examples/harbor-luxor/): Terminal-Bench and other agent evals, one sandbox per trial
 - [Sandbox SDK guide](https://tenki.cloud/docs/sandbox/sdk)

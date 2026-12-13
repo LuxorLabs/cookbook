@@ -1,0 +1,3 @@
+harbor>=0.25.0,<0.26
+luxor-harbor @ git+https://github.com/LuxorLabs/luxor-harbor@1d03d66b139fdf4409471f9345c8a6524bc51066
+tenki[async]>=1.5.3

@@ -67,79 +67,79 @@ Open the example closest to what you are building and follow its README. Agent-f
 
 ### Sandbox API
 
-| Example | What it covers |
-| --- | --- |
-| [Run code in a sandbox](examples/run-code-in-a-sandbox/) | Create a sandbox, run a command, dispose it |
-| [Work with files](examples/files-in-a-sandbox/) | Read, write, and list files with the TypeScript SDK |
-| [Expose a port](examples/expose-a-port/) | Serve a web app on a public preview URL |
-| [Pause, snapshot, and resume](examples/snapshots-pause-resume/) | Preserve a sandbox and pick up where it left off |
-| [Run code with Python](examples/run-code-python/) | The official `tenki` Python SDK |
-| [Run a full-stack app](examples/agent-fullstack-app/) | Serve an API, frontend, and seeded database from one sandbox |
+| Example                                                         | What it covers                                               |
+| --------------------------------------------------------------- | ------------------------------------------------------------ |
+| [Run code in a sandbox](examples/run-code-in-a-sandbox/)        | Create a sandbox, run a command, dispose it                  |
+| [Work with files](examples/files-in-a-sandbox/)                 | Read, write, and list files with the TypeScript SDK          |
+| [Expose a port](examples/expose-a-port/)                        | Serve a web app on a public preview URL                      |
+| [Pause, snapshot, and resume](examples/snapshots-pause-resume/) | Preserve a sandbox and pick up where it left off             |
+| [Run code with Python](examples/run-code-python/)               | The official `tenki` Python SDK                              |
+| [Run a full-stack app](examples/agent-fullstack-app/)           | Serve an API, frontend, and seeded database from one sandbox |
 
 ### Agent frameworks
 
 Give an agent a sandbox to run the code it writes.
 
-| Example | What it covers |
-| --- | --- |
-| [Claude Agent SDK](examples/claude-agent-sdk/) | Tenki as the backend for the SDK's bash and file tools |
-| [Vercel AI SDK](examples/vercel-ai-sdk/) | Tenki as the AI SDK's `experimental_sandbox` |
-| [LangChain (JavaScript)](examples/langchain-code-interpreter/) | Sandboxed code interpreter tool |
-| [LangChain (Python)](examples/langchain-python/) | Code-execution tool for a Python agent |
-| [CrewAI](examples/crewai-code-interpreter/) | Run agent-generated code in a sandbox |
-| [OpenAI Agents SDK](examples/openai-agents-sdk/) | Sandboxed execution as an agent tool |
-| [LlamaIndex](examples/llamaindex/) | Sandboxed execution as a `FunctionTool` |
-| [Hugging Face smolagents](examples/smolagents/) | Remote Python executor for a `CodeAgent` |
-| [Pi Durable](examples/pi-durable-tenki/) | Remote execution env. Every tool call runs in a sandbox |
-| [AG2](examples/ag2-tenki/) | Native sandbox backend for shell and code tools |
-| [PraisonAI](examples/praisonai-tenki/) | One shared sandbox for a whole agent team |
+| Example                                                        | What it covers                                          |
+| -------------------------------------------------------------- | ------------------------------------------------------- |
+| [Claude Agent SDK](examples/claude-agent-sdk/)                 | Tenki as the backend for the SDK's bash and file tools  |
+| [Vercel AI SDK](examples/vercel-ai-sdk/)                       | Tenki as the AI SDK's `experimental_sandbox`            |
+| [LangChain (JavaScript)](examples/langchain-code-interpreter/) | Sandboxed code interpreter tool                         |
+| [LangChain (Python)](examples/langchain-python/)               | Code-execution tool for a Python agent                  |
+| [CrewAI](examples/crewai-code-interpreter/)                    | Run agent-generated code in a sandbox                   |
+| [OpenAI Agents SDK](examples/openai-agents-sdk/)               | Sandboxed execution as an agent tool                    |
+| [LlamaIndex](examples/llamaindex/)                             | Sandboxed execution as a `FunctionTool`                 |
+| [Hugging Face smolagents](examples/smolagents/)                | Remote Python executor for a `CodeAgent`                |
+| [Pi Durable](examples/pi-durable-tenki/)                       | Remote execution env. Every tool call runs in a sandbox |
+| [AG2](examples/ag2-tenki/)                                     | Native sandbox backend for shell and code tools         |
+| [PraisonAI](examples/praisonai-tenki/)                         | One shared sandbox for a whole agent team               |
 
 ### Developer tools
 
-| Example | What it covers |
-| --- | --- |
-| [MCP server](examples/mcp-tenki-sandbox/) | Sandbox tools for Claude, Cursor, or any MCP client |
-| [MCP Apps](examples/copilotkit-mcp-apps/) | Tools that bring their own UI, rendered in a CopilotKit chat |
-| [Claude Code](examples/claude-code-sandbox/) | Headless coding agent on a real repo checkout |
-| [Codex](examples/codex-sandbox/) | OpenAI's coding agent, headless, on a real repo checkout |
-| [OpenCode](examples/opencode-sandbox/) | Headless OpenCode server on a public preview URL |
-| [Composio](examples/composio-tenki/) | Tenki tools in a Composio agent |
-| [Covalent](examples/covalent-tenki/) | Each workflow task in its own sandbox |
-| [AgentBox](examples/agentbox-tenki/) | Coding-agent boxes on Tenki sandboxes |
-| [ComputeSDK](examples/computesdk-tenki/) | Tenki as a provider for the unified sandbox interface |
-| [TinyFish](examples/tinyfish-tenki/) | Web agents, fetch, search, and remote browsers from the tenki/tinyfish image |
-| [Harbor](examples/harbor-tenki/) | Agent evals and benchmarks (Terminal-Bench), one sandbox per trial |
-| [Convex](examples/convex-tenki/) | A sandbox per user from Convex actions, with live state in a Convex table |
+| Example                                      | What it covers                                                               |
+| -------------------------------------------- | ---------------------------------------------------------------------------- |
+| [MCP server](examples/mcp-tenki-sandbox/)    | Sandbox tools for Claude, Cursor, or any MCP client                          |
+| [MCP Apps](examples/copilotkit-mcp-apps/)    | Tools that bring their own UI, rendered in a CopilotKit chat                 |
+| [Claude Code](examples/claude-code-sandbox/) | Headless coding agent on a real repo checkout                                |
+| [Codex](examples/codex-sandbox/)             | OpenAI's coding agent, headless, on a real repo checkout                     |
+| [OpenCode](examples/opencode-sandbox/)       | Headless OpenCode server on a public preview URL                             |
+| [Composio](examples/composio-tenki/)         | Tenki tools in a Composio agent                                              |
+| [Covalent](examples/covalent-tenki/)         | Each workflow task in its own sandbox                                        |
+| [AgentBox](examples/agentbox-tenki/)         | Coding-agent boxes on Tenki sandboxes                                        |
+| [ComputeSDK](examples/computesdk-tenki/)     | Tenki as a provider for the unified sandbox interface                        |
+| [TinyFish](examples/tinyfish-tenki/)         | Web agents, fetch, search, and remote browsers from the tenki/tinyfish image |
+| [Harbor](examples/harbor-luxor/)             | Agent evals and benchmarks (Terminal-Bench), one sandbox per trial           |
+| [Convex](examples/convex-tenki/)             | A sandbox per user from Convex actions, with live state in a Convex table    |
 
 ### Tenki Code Reviewer
 
 Review pull requests with [Tenki Code Reviewer](https://tenki.cloud/products/code-reviewer).
 
-| Example | What it covers |
-| --- | --- |
+| Example                                        | What it covers                                                             |
+| ---------------------------------------------- | -------------------------------------------------------------------------- |
 | [Cursor Origin](examples/cursor-origin-tenki/) | Tenki Code Reviewer on Origin pull requests, with `AGENTS.md` review rules |
 
 ### Agent platforms
 
 Run a self-hosted agent platform's sandboxes on Tenki.
 
-| Example | What it covers |
-| --- | --- |
-| [DeerFlow](examples/deerflow-tenki/) | Community sandbox provider for ByteDance's SuperAgent harness |
-| [RAGFlow](examples/ragflow-tenki/) | Ephemeral sandboxes for the RAG engine's code components |
-| [Open WebUI](examples/open-webui-tenki/) | Sandboxed code interpreter for the self-hosted chat platform |
-| [AgentEnv](examples/agentenv-tenki/) | Built-in sandbox backend for Scale AI's RL environment framework |
-| [OpenHermit](examples/openhermit-tenki/) | Sticky per-agent sandboxes for an agent fleet |
-| [Omnara](examples/omnara-tenki/) | Machine pool provider for the open-source managed agent platform |
+| Example                                  | What it covers                                                   |
+| ---------------------------------------- | ---------------------------------------------------------------- |
+| [DeerFlow](examples/deerflow-tenki/)     | Community sandbox provider for ByteDance's SuperAgent harness    |
+| [RAGFlow](examples/ragflow-tenki/)       | Ephemeral sandboxes for the RAG engine's code components         |
+| [Open WebUI](examples/open-webui-tenki/) | Sandboxed code interpreter for the self-hosted chat platform     |
+| [AgentEnv](examples/agentenv-tenki/)     | Built-in sandbox backend for Scale AI's RL environment framework |
+| [OpenHermit](examples/openhermit-tenki/) | Sticky per-agent sandboxes for an agent fleet                    |
+| [Omnara](examples/omnara-tenki/)         | Machine pool provider for the open-source managed agent platform |
 
 ### Migrating from another provider
 
 Each guide shows the two APIs side by side.
 
-| From | Guide |
-| --- | --- |
-| E2B | [E2B to Tenki](examples/e2b-to-tenki-migration/) |
-| Modal | [Modal to Tenki](examples/modal-to-tenki-migration/) |
+| From    | Guide                                                    |
+| ------- | -------------------------------------------------------- |
+| E2B     | [E2B to Tenki](examples/e2b-to-tenki-migration/)         |
+| Modal   | [Modal to Tenki](examples/modal-to-tenki-migration/)     |
 | Daytona | [Daytona to Tenki](examples/daytona-to-tenki-migration/) |
 
 ## Check an example
@@ -180,13 +180,13 @@ CI runs the same checks on every push and pull request, and a failed check block
 
 Packages you install in your own project:
 
-| Integration | Install | What it does |
-| --- | --- | --- |
-| [Composio tools](https://github.com/LuxorLabs/tenki-composio-tools) | `npm install @tenkicloud/composio-tools` | Create, execute, snapshot, and terminate tools for Composio agents |
-| [Covalent executor](https://github.com/LuxorLabs/tenki-covalent-plugin) | `pip install covalent-tenki-plugin` | Runs Covalent workflow tasks in Tenki sandboxes |
-| [GitHub Actions](https://github.com/TenkiCloud/actions) | `uses: TenkiCloud/actions/setup-cli@v1` | Installs the Tenki CLI and builds sandbox templates in CI |
-| [Go SDK](https://github.com/LuxorLabs/tenki-sdk-go) | `go get github.com/LuxorLabs/tenki-sdk-go/sandbox` | Go client for the Tenki Sandbox API |
-| [Convex component](https://github.com/LuxorLabs/tenki-convex) | `npm install @tenkicloud/convex` | Creates and drives sandboxes from Convex actions, with each one's state in a Convex table |
+| Integration                                                             | Install                                            | What it does                                                                              |
+| ----------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [Composio tools](https://github.com/LuxorLabs/tenki-composio-tools)     | `npm install @tenkicloud/composio-tools`           | Create, execute, snapshot, and terminate tools for Composio agents                        |
+| [Covalent executor](https://github.com/LuxorLabs/tenki-covalent-plugin) | `pip install covalent-tenki-plugin`                | Runs Covalent workflow tasks in Tenki sandboxes                                           |
+| [GitHub Actions](https://github.com/TenkiCloud/actions)                 | `uses: TenkiCloud/actions/setup-cli@v1`            | Installs the Tenki CLI and builds sandbox templates in CI                                 |
+| [Go SDK](https://github.com/LuxorLabs/tenki-sdk-go)                     | `go get github.com/LuxorLabs/tenki-sdk-go/sandbox` | Go client for the Tenki Sandbox API                                                       |
+| [Convex component](https://github.com/LuxorLabs/tenki-convex)           | `npm install @tenkicloud/convex`                   | Creates and drives sandboxes from Convex actions, with each one's state in a Convex table |
 
 `covalent-tenki-plugin` 0.1.0 is the only release on PyPI. It depends on the renamed `tenki-sandbox` package, so `pip install` fails until 0.1.1 is published.
 
@@ -194,15 +194,15 @@ Packages you install in your own project:
 
 These projects ship a Tenki provider or backend:
 
-| Project | Tenki integration |
-| --- | --- |
-| [RAGFlow](https://github.com/infiniflow/ragflow) | Sandbox provider for the RAG engine's code executor — [example](examples/ragflow-tenki/) |
-| [DeerFlow](https://github.com/bytedance/deer-flow) | Sandbox provider for ByteDance's SuperAgent harness — [example](examples/deerflow-tenki/) |
-| [AgentBox](https://github.com/madarco/agentbox) | Provider for running parallel agents in sandboxes — [example](examples/agentbox-tenki/) |
-| [ComputeSDK](https://github.com/computesdk/computesdk) | Tenki provider for the multi-provider compute toolkit — [example](examples/computesdk-tenki/) |
-| [AgentEnv Framework](https://github.com/scaleapi/agentenv-framework) | Sandbox backend for Scale AI's RL environments — [example](examples/agentenv-tenki/) |
-| [OpenHermit](https://github.com/HCF-STUDIOS/openhermit) | Sandboxed exec backend for AI agent fleets — [example](examples/openhermit-tenki/) |
-| [Omnara](https://github.com/omnara-ai/omnara) | Machine pool provider for the open-source managed agent platform — [example](examples/omnara-tenki/) |
+| Project                                                              | Tenki integration                                                                                    |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| [RAGFlow](https://github.com/infiniflow/ragflow)                     | Sandbox provider for the RAG engine's code executor — [example](examples/ragflow-tenki/)             |
+| [DeerFlow](https://github.com/bytedance/deer-flow)                   | Sandbox provider for ByteDance's SuperAgent harness — [example](examples/deerflow-tenki/)            |
+| [AgentBox](https://github.com/madarco/agentbox)                      | Provider for running parallel agents in sandboxes — [example](examples/agentbox-tenki/)              |
+| [ComputeSDK](https://github.com/computesdk/computesdk)               | Tenki provider for the multi-provider compute toolkit — [example](examples/computesdk-tenki/)        |
+| [AgentEnv Framework](https://github.com/scaleapi/agentenv-framework) | Sandbox backend for Scale AI's RL environments — [example](examples/agentenv-tenki/)                 |
+| [OpenHermit](https://github.com/HCF-STUDIOS/openhermit)              | Sandboxed exec backend for AI agent fleets — [example](examples/openhermit-tenki/)                   |
+| [Omnara](https://github.com/omnara-ai/omnara)                        | Machine pool provider for the open-source managed agent platform — [example](examples/omnara-tenki/) |
 
 ## Troubleshooting
 
