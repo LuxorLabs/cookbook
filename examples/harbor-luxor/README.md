@@ -1,6 +1,6 @@
 # Harbor
 
-Run [Harbor](https://github.com/harbor-framework/harbor) agent evals with each trial in its own Luxor VM. Harbor, from the creators of [Terminal-Bench](https://www.tbench.ai), runs a coding agent (Claude Code, Codex, OpenCode, Goose, mini-swe-agent, Terminus, and others) against a benchmark's tasks, grades every attempt with the task's own tests, and records the trajectory. [`luxor-harbor`](https://github.com/LuxorLabs/luxor-harbor) adds Luxor Agent Cloud as a Harbor environment, so trials run in parallel, one VM each. The task's container, or its whole Docker Compose stack, runs under Docker inside the VM, and network allowlists are enforced there with Harbor's own egress-control sidecar.
+Run [Harbor](https://github.com/harbor-framework/harbor) agent evals with each trial in its own Luxor VM. Harbor, from the creators of [Terminal-Bench](https://www.tbench.ai), runs a coding agent (Claude Code, Codex, OpenCode, Goose, mini-swe-agent, Terminus, and others) against a benchmark's tasks, grades every attempt with the task's own tests, and records the trajectory. [`luxor-harbor`](https://github.com/LuxorLabs/luxor-harbor) adds Luxor Agent Cloud as a Harbor environment, so trials run in parallel, one VM each. The task's container, or its whole Docker Compose stack, runs under Docker inside the VM, and `no-network` and allowlist policies are enforced there with Harbor's own egress-control sidecar.
 
 ## Set it up with a coding agent
 
@@ -29,7 +29,7 @@ You need:
 
 ```bash
 uv tool install harbor \
-  --with "luxor-harbor @ git+https://github.com/LuxorLabs/luxor-harbor@PLACEHOLDER_SHA" \
+  --with "luxor-harbor @ git+https://github.com/LuxorLabs/luxor-harbor@1d03d66b139fdf4409471f9345c8a6524bc51066" \
   --with-executables-from luxor-harbor
 ```
 
@@ -132,7 +132,7 @@ Each prints a mean reward of `1.000`. For the Compose task, the whole stack runs
 1. Create a Luxor session sized to the task's CPU, memory, and storage (2 vCPU and 4 GB if unset), tagged `harbor` with the Harbor session id in its metadata. Fractional CPU requests round up to whole vCPUs.
 2. Install and start Docker (about 12 s on the base image).
 3. Pull the task's image, or build its Dockerfile in the VM. Compose tasks start their whole stack with `docker compose`.
-4. If any phase uses an allowlist, start Harbor's egress-control sidecar and put the task container behind it.
+4. If any phase uses an allowlist (or, in a Compose task, `no-network`), start Harbor's egress-control sidecar and put the task's containers behind it.
 5. Route Harbor's `exec` and file transfers into the container with `docker exec` and `docker cp`.
 6. Terminate the session when the trial ends, pass or fail.
 
@@ -149,21 +149,21 @@ Pass with `--ek key=value` or under `environment.kwargs`.
 
 ### What's supported
 
-| Feature                                                           | Status                                                   |
-| ----------------------------------------------------------------- | -------------------------------------------------------- |
-| Prebuilt `docker_image` tasks (all of Terminal-Bench 2.0)         | Yes                                                      |
-| Dockerfile tasks (built in the VM)                                | Yes                                                      |
-| `docker-compose.yaml` tasks (the stack runs in the VM)            | Yes                                                      |
-| `network_mode = "no-network"`, including switching between phases | Yes                                                      |
-| `network_mode = "allowlist"`, including switching between phases  | Yes: hostnames, `*.` wildcards, IPv4 addresses and CIDRs |
-| IPv6 entries in `allowed_hosts`                                   | No; rejected before the VM starts                        |
-| Fractional CPU requests                                           | Rounded up to whole vCPUs                                |
-| GPUs, Windows containers                                          | No                                                       |
-| Up to 16 vCPU, 64 GB memory, 100 GB disk per trial                | Larger requests are rejected, not shrunk                 |
+| Feature                                                                               | Status                                                   |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Prebuilt `docker_image` tasks (all of Terminal-Bench 2.0)                             | Yes                                                      |
+| Dockerfile tasks (built in the VM)                                                    | Yes                                                      |
+| `docker-compose.yaml` tasks (the stack runs in the VM)                                | Yes                                                      |
+| `network_mode = "no-network"`, including switching between phases                     | Yes                                                      |
+| `network_mode = "allowlist"`, including switching between phases and in Compose tasks | Yes: hostnames, `*.` wildcards, IPv4 addresses and CIDRs |
+| IPv6 entries in `allowed_hosts`                                                       | No; rejected before the VM starts                        |
+| Fractional CPU requests                                                               | Rounded up to whole vCPUs                                |
+| GPUs, Windows containers                                                              | No                                                       |
+| Up to 16 vCPU, 64 GB memory, 100 GB disk per trial                                    | Larger requests are rejected, not shrunk                 |
 
-In Compose tasks, `no-network` applies to the `main` service; the other services keep their own networks.
+In Compose tasks, `no-network` and allowlists apply to `main` and to every service that declares neither `network_mode` nor `networks`. Those services share the sidecar's network namespace and reach each other on `localhost`; services that declare their own networking keep it and aren't restricted. A Compose task whose phases are all `public` starts without the sidecar, so it can't switch to a restricted policy during the trial.
 
-Allowlists use the same egress-control sidecar as Harbor's local Docker environment, running inside the VM. It lets the task container reach only the allowed hostnames and IP ranges, while the VM itself stays unrestricted, so image pulls, builds, and package installs during setup still work. The sidecar adds about 4–8 s to each trial that uses an allowlist; tasks that only use `public` or `no-network` don't start it.
+Allowlists use the same egress-control sidecar as Harbor's local Docker environment, running inside the VM. It lets the task's containers reach only the allowed hostnames and IP ranges, while the VM itself stays unrestricted, so image pulls, builds, and package installs during setup still work. The sidecar adds about 4–8 s to each trial that uses it, and up to about 12 s to a Compose task. Single-container tasks that only use `public` or `no-network` don't start it.
 
 ## Start trials faster from a snapshot
 
@@ -189,16 +189,16 @@ luxor-harbor cleanup    # terminate them
 
 ## Troubleshooting
 
-| Problem                                                                                     | Fix                                                                                                                                                                                               |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Luxor requires LUXOR_API_KEY (or LUXOR_AUTH_TOKEN)…`                                       | Export `LUXOR_API_KEY` in the shell that runs `harbor`.                                                                                                                                           |
-| ``No token. Set LUXOR_API_KEY, or run `luxor login`.``                                      | `verify.py` found no key. Export one or run `luxor login --api-key <key>`.                                                                                                                        |
-| `ModuleNotFoundError: No module named 'harbor'` from `node verify.mjs`                      | Create the `.venv` here and install `requirements.txt`, or set `PYTHON`.                                                                                                                          |
-| `Task asks for N CPUs; Luxor VMs have at most 16.` (or memory over 64 GB, disk over 100 GB) | Lower the request with `--override-cpus` / `--override-memory-mb`, or set `--ek disk_size_gb=<n>` (up to 100).                                                                                    |
-| `network_mode='allowlist' with IPv6 addresses is not supported …` (or `IPv6 CIDR ranges`)   | Luxor VMs have no IPv6 egress. Use hostnames or IPv4 entries.                                                                                                                                     |
-| `This Luxor VM's kernel cannot enforce network allowlists (…); not starting the trial.`     | The VM kernel lacks the nftables features the sidecar needs, so the trial stops before the agent runs instead of running unrestricted. Contact support with the kernel options the message lists. |
-| `Pass at most one of image and snapshot_id.`                                                | Pass one.                                                                                                                                                                                         |
-| `Luxor session for <trial> is '<STATE>', expected terminated`                               | Check with `luxor-harbor sessions`; end it with `luxor-harbor cleanup`.                                                                                                                           |
+| Problem                                                                                                                                                                                                                                                                         | Fix                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Luxor requires LUXOR_API_KEY (or LUXOR_AUTH_TOKEN) holding a key that starts with lx_ or tk_. …`                                                                                                                                                                               | Export a Luxor API key as `LUXOR_API_KEY` in the shell that runs `harbor`.                                                                                                                 |
+| ``No token. Set LUXOR_API_KEY, or run `luxor login`.``                                                                                                                                                                                                                          | `verify.py` found no key. Export one or run `luxor login --api-key <key>`.                                                                                                                 |
+| `ModuleNotFoundError: No module named 'harbor'` from `node verify.mjs`                                                                                                                                                                                                          | Create the `.venv` here and install `requirements.txt`, or set `PYTHON`.                                                                                                                   |
+| `Task asks for N CPUs; Luxor VMs have at most 16.` (or memory over 64 GB, disk over 100 GB)                                                                                                                                                                                     | Lower the request with `--override-cpus` / `--override-memory-mb`, or set `--ek disk_size_gb=<n>` (up to 100).                                                                             |
+| `network_mode='allowlist' with IPv6 addresses is not supported …` (or `IPv6 CIDR ranges`)                                                                                                                                                                                       | Luxor VMs have no IPv6 egress. Use hostnames or IPv4 entries.                                                                                                                              |
+| `This Luxor VM cannot enforce network allowlists: the egress-control sidecar's nftables rules failed to load (…)`, or `The egress-control sidecar stopped before applying the initial network policy: …` (in Compose tasks, `docker compose up failed` with the sidecar's logs) | The VM kernel rejected the sidecar's firewall rules, so the trial stops before the agent runs instead of running unrestricted. Contact support with the sidecar output the error includes. |
+| `Pass at most one of image and snapshot_id.`                                                                                                                                                                                                                                    | Pass one.                                                                                                                                                                                  |
+| `Luxor session for <trial> is '<STATE>', expected terminated`                                                                                                                                                                                                                   | Check with `luxor-harbor sessions`; end it with `luxor-harbor cleanup`.                                                                                                                    |
 
 To run one model through several harnesses and compare them, see [`luxor-harness-evals`](https://github.com/LuxorLabs/luxor-harness-evals). If your tasks run fine in local Docker and you don't need a VM per trial, Harbor's default environment needs no Luxor key.
 
