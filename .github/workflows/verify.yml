@@ -28,6 +28,7 @@ jobs:
       - name: Install + verify each example against Tenki
         env:
           TENKI_API_KEY: ${{ secrets.TENKI_API_KEY }}
+          LUXOR_API_KEY: ${{ secrets.TENKI_API_KEY }}
           # Third-party keys some examples need. Unset → that example is skipped,
           # not failed (see .verify-requires below).
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
