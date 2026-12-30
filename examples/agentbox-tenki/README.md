@@ -2,7 +2,7 @@
 
 Run [AgentBox](https://github.com/madarco/agentbox) coding agents (`claude`, `codex`, `opencode`) in Tenki VMs. AgentBox moves your project into a dedicated VM, which it calls a box, and runs agents there in parallel with your own settings. With the [`@tenkicloud/agentbox-provider`](https://www.npmjs.com/package/@tenkicloud/agentbox-provider) plugin, every box is a Tenki VM with its own kernel, Docker inside, public preview URLs, and free pause/resume. You don't need Docker locally.
 
-Pin the AgentBox CLI to **0.29.2**. Plugin 0.1.1 targets provider SDK v2, which AgentBox 0.27.1 through 0.29.2 load; 0.30.0 and later accept only v4. SDK v4 support is in progress in [tenki-agentbox-provider#6](https://github.com/LuxorLabs/tenki-agentbox-provider/pull/6).
+Pin the AgentBox CLI to **0.29.2**. Plugin 0.1.1 targets provider SDK v2, which AgentBox 0.27.1 through 0.29.2 load; 0.30.0 and later accept only v4. SDK v4 support is in progress in [luxor-agentbox-provider#6](https://github.com/LuxorLabs/luxor-agentbox-provider/pull/6).
 
 ## Set it up with a coding agent
 
@@ -115,13 +115,13 @@ node verify.mjs
 | A box expired mid-session | Set `AGENTBOX_TENKI_TIMEOUT_MS` higher before `create`. |
 | Attach fails, or `` `ssh-keygen` is required `` | Install OpenSSH. Per-box keys in `~/.agentbox/boxes/<session-id>/ssh/` are safe to delete. |
 | ``No token. Set TENKI_AUTH_TOKEN, or run `tenki login`.`` | `verify.mjs` found no key. Export one or run `tenki login --api-key <key>`. |
-| `✗ SDK_API_VERSION is …` or `✗ providerModule.provider missing members` | The installed plugin no longer matches AgentBox 0.29.2. Check the plugin's [releases](https://github.com/LuxorLabs/tenki-agentbox-provider/releases). |
+| `✗ SDK_API_VERSION is …` or `✗ providerModule.provider missing members` | The installed plugin no longer matches AgentBox 0.29.2. Check the plugin's [releases](https://github.com/LuxorLabs/luxor-agentbox-provider/releases). |
 
-Report plugin bugs at [LuxorLabs/tenki-agentbox-provider](https://github.com/LuxorLabs/tenki-agentbox-provider/issues).
+Report plugin bugs at [LuxorLabs/luxor-agentbox-provider](https://github.com/LuxorLabs/luxor-agentbox-provider/issues).
 
 ## Related
 
 - [AgentBox](https://github.com/madarco/agentbox) ([agent-box.sh](https://agent-box.sh)) and [agentbox#296](https://github.com/madarco/agentbox/pull/296)
-- [`@tenkicloud/agentbox-provider`](https://www.npmjs.com/package/@tenkicloud/agentbox-provider) ([source](https://github.com/LuxorLabs/tenki-agentbox-provider))
+- [`@tenkicloud/agentbox-provider`](https://www.npmjs.com/package/@tenkicloud/agentbox-provider) ([source](https://github.com/LuxorLabs/luxor-agentbox-provider))
 - [Pause, snapshot, and resume](../snapshots-pause-resume/) and [Expose a port](../expose-a-port/)
 - [Tenki docs](https://tenki.cloud/docs)
